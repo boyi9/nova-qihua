@@ -15,7 +15,7 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Sync Upstream
-        uses: repo-sync/pull-repo-action@main
+        uses: uses: aormsby/Fork-Sync-With-Upstream
         with:
           source_repo: "infinite-canvas/nova-qihua"
           target_branch: "develop"
