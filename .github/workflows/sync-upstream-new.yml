@@ -1,0 +1,29 @@
+name: Sync Upstream Repo
+on:
+  schedule:
+    - cron: '0 18 * * *'
+  workflow_dispatch:
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出当前仓库全量代码
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 配置Git提交身份
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: 添加上游远程仓库
+        run: |
+          git remote add upstream https://github.com/facebook/react.git
+          git fetch upstream
+
+      - name: 拉取上游代码同步到当前仓库
+        run: |
+          git push origin upstream/main:refs/heads/main --force
